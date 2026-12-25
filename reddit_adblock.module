@@ -1,6 +1,10 @@
 #!name=Reddit 去广告
-#!desc=过滤 Reddit App 信息流推广帖与评论区广告（默认不改 NSFW/翻译）
+#!desc=过滤 Reddit App 信息流推广帖、详情页与评论区广告（含屏蔽 QUIC 以防绕过 MITM）
 #!author=Jiawengwang
+
+[Rule]
+AND,((DOMAIN,gql.reddit.com),(PROTOCOL,UDP)),REJECT
+AND,((DOMAIN,gql-fed.reddit.com),(PROTOCOL,UDP)),REJECT
 
 [Script]
 reddit_adblock = type=http-response,pattern=^https?:\/\/gql(-fed)?\.reddit\.com(\/|$),requires-body=1,max-size=0,timeout=10,script-path=https://raw.githubusercontent.com/Jiawengwang/shadowrocket-reddit-adblock/main/reddit_adblock.js
